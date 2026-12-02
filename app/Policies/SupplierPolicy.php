@@ -24,12 +24,14 @@ class SupplierPolicy
 
     public function create(User $user): bool
     {
-        return $this->canManage($user, 'supplier');
+        return $this->canManage($user, 'supplier', __FUNCTION__)
+            || $this->canManage($user, 'supplier');
     }
 
     public function update(User $user): bool
     {
-        return $this->canManage($user, 'supplier');
+        return $this->canManage($user, 'supplier', __FUNCTION__)
+            || $this->canManage($user, 'supplier');
     }
 
     public function delete(User $user): bool
